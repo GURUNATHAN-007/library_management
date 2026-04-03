@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>User Dashboard</h2>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Borrowed</h3>
+        <p>{{ total_borrowed }}</p>
+    </div>
+    <div class="card">
+        <h3>Currently Issued</h3>
+        <p>{{ current_books }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Recent Records</h3>
+    <table>
+        <tr>
+            <th>Book</th>
+            <th>Status</th>
+            <th>Due Date</th>
+            <th>Fine</th>
+        </tr>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.book.title }}</td>
+            <td>{{ r.status }}</td>
+            <td>{{ r.due_date }}</td>
+            <td>{{ r.fine_amount }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No records found.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

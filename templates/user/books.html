@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Books</h2>
+
+<form method="get" class="search-box">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search by title, author, category">
+    <button type="submit" class="btn">Search</button>
+</form>
+
+<div class="cards">
+    {% for book in books %}
+    <div class="card">
+        {% if book.cover_image %}
+            <img src="{{ book.cover_image.url }}" class="book-img">
+        {% endif %}
+        <h3>{{ book.title }}</h3>
+        <p><b>Author:</b> {{ book.author}}</p>
+        <p><b>Category:</b> {{ book.category}}</p>
+        <p><b>Quantity:</b> {{ book.quantity }}</p>
+
+        {% if book.quantity > 0 %}
+            <span class="badge available">Available</span>
+        {% else %}
+            <span class="badge out">Out of Stock</span>
+        {% endif %}
+
+        {% if book.pdf_file %}
+            <p><a href="{{ book.pdf_file.url }}" target="_blank" class="btn-small">View PDF</a></p>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p>No books found.</p>
+    {% endfor %}
+</div>
+
+<div class="pagination">
+    {% if books.has_previous %}
+        <a href="?page={{ books.previous_page_number }}&q={{ query }}">Previous</a>
+    {% endif %}
+    <span>Page {{ books.number }} of {{ books.paginator.num_pages }}</span>
+    {% if books.has_next %}
+        <a href="?page={{ books.next_page_number }}&q={{ query }}">Next</a>
+    {% endif %}
+</div>
+{% endblock %}

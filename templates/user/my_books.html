@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>My Books</h2>
+<div class="card">
+    <table>
+        <tr>
+            <th>Book</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+            <th>Fine</th>
+        </tr>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.book.title }}</td>
+            <td>{{ r.issue_date }}</td>
+            <td>{{ r.due_date }}</td>
+            <td>{{ r.return_date|default:"-" }}</td>
+            <td>{{ r.status }}</td>
+            <td>{{ r.fine_amount }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No records found.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

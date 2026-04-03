@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="cards">
+    <div class="card"><h3>Total Books</h3><p>{{ total_books }}</p></div>
+    
+    <div class="card"><h3>Users</h3><p>{{ total_users }}</p></div>
+    <div class="card"><h3>Issued</h3><p>{{ issued_books }}</p></div>
+    <div class="card"><h3>Returned</h3><p>{{ returned_books }}</p></div>
+</div>
+
+<div class="card">
+    <p>
+        <a href="{% url 'add_book' %}" class="btn-small">Add Book</a>
+        <a href="{% url 'manage_books' %}" class="btn-small">Manage Books</a>
+        <a href="{% url 'issue_book' %}" class="btn-small">Issue Book</a>
+        
+    </p>
+</div>
+
+<div class="card">
+    <h3>Recent Issue Records</h3>
+    <table>
+        <tr>
+            <th>User</th>
+            <th>Book</th>
+            <th>Status</th>
+            <th>Due Date</th>
+            <th>Action</th>
+        </tr>
+        {% for r in recent_issues %}
+        <tr>
+            <td>{{ r.user.username }}</td>
+            <td>{{ r.book.title }}</td>
+            <td>{{ r.status }}</td>
+            <td>{{ r.due_date }}</td>
+            <td>
+                {% if r.status == 'Issued' %}
+                    <a href="{% url 'return_book' r.id %}" class="btn-small">Return</a>
+                {% else %}
+                    Returned
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No records.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
